@@ -17,17 +17,20 @@ Overview of open work. Scope and acceptance criteria live in each issue.
   TypeScript on 6.x until 7.1 ships the compiler API.
 - [ ] [Harden EZAI_CATALOGUE_URL: require HTTPS and validate entries (#37)](https://github.com/neuraaak/ezai-marketplace/issues/37).
 - [ ] [Remove machine-specific graphify hooks from the committed husky set (#35)](https://github.com/neuraaak/ezai-marketplace/issues/35).
+  Personal Windows path in the hooks; non-executable files make every commit
+  print a husky error on Linux and macOS.
 
 ## Standards
 
 - [ ] [Runtime and tooling standards: CI matrix and strict TS for scripts/tests (#40)](https://github.com/neuraaak/ezai-marketplace/issues/40).
   Test Node 26 and Windows, not only the 24.22.1 floor on Ubuntu; type-check
-  `scripts/` strict with `erasableSyntaxOnly`.
+  `scripts/` strict with `erasableSyntaxOnly`; set `isolatedModules`.
 
 ## Documentation
 
 - [ ] [Fix documentation drift in AGENTS.md and README (#39)](https://github.com/neuraaak/ezai-marketplace/issues/39).
-  Also link the new `CONTRIBUTING.md` from the README and the developer guide.
+  Herald magic numbers, lint-staged scope, install.bat links, exact pnpm
+  floor; link the new `CONTRIBUTING.md` from the README and the developer guide.
 
 ## Proposals
 
