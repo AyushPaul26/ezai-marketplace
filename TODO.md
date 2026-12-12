@@ -13,9 +13,16 @@ Overview of open work. Scope and acceptance criteria live in each issue.
 ## Security and supply chain
 
 - [ ] [Add Dependabot and update outdated dependencies (#36)](https://github.com/neuraaak/ezai-marketplace/issues/36).
-  `commander` 12 → 15, 1 critical and 23 high dev-tree advisories.
+  `commander` 12 → 15, 1 critical and 23 high dev-tree advisories; keep
+  TypeScript on 6.x until 7.1 ships the compiler API.
 - [ ] [Harden EZAI_CATALOGUE_URL: require HTTPS and validate entries (#37)](https://github.com/neuraaak/ezai-marketplace/issues/37).
 - [ ] [Remove machine-specific graphify hooks from the committed husky set (#35)](https://github.com/neuraaak/ezai-marketplace/issues/35).
+
+## Standards
+
+- [ ] [Runtime and tooling standards: CI matrix and strict TS for scripts/tests (#40)](https://github.com/neuraaak/ezai-marketplace/issues/40).
+  Test Node 26 and Windows, not only the 24.22.1 floor on Ubuntu; type-check
+  `scripts/` strict with `erasableSyntaxOnly`.
 
 ## Documentation
 
