@@ -1,6 +1,30 @@
 # TODO
 
-Unprioritized proposals; evaluate their scope before implementation.
+Overview of open work. Scope and acceptance criteria live in each issue.
+
+## Fixes
+
+- [ ] [CI: catalogue freshness check fails on any day after the last regeneration (#33)](https://github.com/neuraaak/ezai-marketplace/issues/33).
+  `updatedAt` makes the CI diff date-dependent and can block the release gate.
+- [ ] [ezai info: source path always n/a, unknown plugin exits 0, read-only commands untested (#34)](https://github.com/neuraaak/ezai-marketplace/issues/34).
+- [ ] [scripts/install.bat diverges from ezai install (#38)](https://github.com/neuraaak/ezai-marketplace/issues/38).
+  Link location, destination guard and copy errors.
+
+## Security and supply chain
+
+- [ ] [Add Dependabot and update outdated dependencies (#36)](https://github.com/neuraaak/ezai-marketplace/issues/36).
+  `commander` 12 → 15, 1 critical and 23 high dev-tree advisories.
+- [ ] [Harden EZAI_CATALOGUE_URL: require HTTPS and validate entries (#37)](https://github.com/neuraaak/ezai-marketplace/issues/37).
+- [ ] [Remove machine-specific graphify hooks from the committed husky set (#35)](https://github.com/neuraaak/ezai-marketplace/issues/35).
+
+## Documentation
+
+- [ ] [Fix documentation drift in AGENTS.md and README (#39)](https://github.com/neuraaak/ezai-marketplace/issues/39).
+  Also link the new `CONTRIBUTING.md` from the README and the developer guide.
+
+## Proposals
+
+Unprioritized; evaluate their scope before implementation.
 
 - [ ] [Evaluate a dedicated structured outputs expert skill (#29)](https://github.com/neuraaak/ezai-marketplace/issues/29).
   Cover schema constraints, Pydantic/Zod, provider APIs, validation, retries,
