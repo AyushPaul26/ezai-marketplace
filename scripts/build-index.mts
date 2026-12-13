@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { findPluginDirs } from './lib/find-plugins.mts';
 
 type Json = Record<string, unknown>;
@@ -218,7 +219,28 @@ function validateEvals(pluginsDir: string): void {
   }
 }
 
+function preserveCatalogueDate(catalogue: Json): void {
+  let previous: unknown;
+  try {
+    previous = JSON.parse(fs.readFileSync(OUTPUT, 'utf8'));
+  } catch (error) {
+    if (error instanceof SyntaxError || (error as NodeJS.ErrnoException).code === 'ENOENT') return;
+    throw error;
+  }
+  if (!previous || typeof previous !== 'object' || Array.isArray(previous)) return;
+
+  const { updatedAt } = previous as Json;
+  if (
+    typeof updatedAt === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(updatedAt) &&
+    isDeepStrictEqual(previous, { ...catalogue, updatedAt })
+  ) {
+    catalogue.updatedAt = updatedAt;
+  }
+}
+
 const catalogue = buildIndex();
+preserveCatalogueDate(catalogue);
 fs.writeFileSync(OUTPUT, JSON.stringify(catalogue, null, 2), 'utf8');
 console.info(`\nCatalogue régénéré : ${catalogue.plugins.length} plugin(s) indexé(s).`);
 console.info(`Fichier : ${OUTPUT}`);
